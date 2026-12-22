@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Builds UnknownDevicesNG with Visual Studio (x64 and x86) on every push.
+# The binaries are unsigned; release binaries are signed locally.
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  msvc:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        arch: [x64, Win32]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Configure
+        run: cmake -B build -A ${{ matrix.arch }}
+      - name: Build
+        run: cmake --build build --config Release
+      - name: Smoke test
+        shell: cmd
+        run: |
+          build\Release\UnknownDevicesNG.exe /decode "PCI\VEN_8086&DEV_A0F0" > decode.txt
+          build\Release\UnknownDevicesNG.exe /report report.html /all
+          type decode.txt
+          exit /b 0
+      - uses: actions/upload-artifact@v6
+        with:
+          name: UnknownDevicesNG-${{ matrix.arch }}
+          path: |
+            build/Release/UnknownDevicesNG.exe
+            report.html

@@ -1,0 +1,13 @@
+# UnknownDevicesNG - additional ACPI / PNP IDs
+# Rename to acpi.ids and place it next to UnknownDevicesNG.exe
+# (or in %LOCALAPPDATA%\UnknownDevicesNG). Entries here take precedence
+# over the built-in table.
+#
+# Format:   <ID>  <description>
+#   - an ID ending in '*' is a prefix pattern (e.g. INTC10*)
+#   - "VENDOR:<prefix>" defines a vendor prefix (3 or 4 letters)
+#
+# Examples:
+# INTC1043      Intel Dynamic Tuning participant (example)
+# ACME*         ACME notebook hotkey device
+# VENDOR:ACME   ACME Computers

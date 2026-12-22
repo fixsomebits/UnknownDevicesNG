@@ -1,0 +1,35 @@
+; UnknownDevicesNG - optional settings
+; Rename this file to UnknownDevicesNG.ini and place it next to UnknownDevicesNG.exe.
+; All entries are optional.
+
+[Settings]
+; Language of the user interface: auto (default) or cs, da, de, en, es, fi, fr, it, nb, nl, pl, pt, sv
+; (set automatically when a language is chosen under View > Language)
+Language=auto
+
+; Web search template used for "Web search" entries. {Q} is replaced by the query.
+; SearchUrl=https://duckduckgo.com/?q={Q}
+; SearchUrl=https://www.bing.com/search?q={Q}
+SearchUrl=https://www.google.com/search?q={Q}
+
+[SupportUrls]
+; Direct support page per manufacturer. The key is matched (case-insensitive) against
+; the manufacturer reported by the firmware (system manufacturer, or the mainboard
+; manufacturer for self-built PCs). Entries here take precedence over the built-in ones.
+;
+; Placeholders:
+;   {SERIAL}  serial number / service tag
+;   {MODEL}   model name without a trailing "(...)" part (Lenovo: marketing name,
+;             self-built PCs: mainboard), e.g. "PRO B660M-A DDR4"
+;   {SLUG}    the same with "-" instead of spaces, e.g. "PRO-B660M-A-DDR4"
+;   {VENDOR}  manufacturer as reported by the firmware
+;   {LOCALE}  e.g. de-de or en-us
+;   {LANG}    e.g. de or en
+;
+; If a template does not contain {SERIAL}, the serial number is copied to the
+; clipboard when the page is opened so that it can be pasted there.
+;
+; Examples:
+; dell=https://www.dell.com/support/home/{LOCALE}/product-support/servicetag/{SERIAL}/drivers
+; wortmann=https://www.wortmann.de/
+; asrock=https://www.google.com/search?q=site%3Aasrock.com+{MODEL}+drivers
