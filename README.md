@@ -18,6 +18,12 @@ to install them on another computer.
   By default the Windows language is used; a language chosen under *View → Language* is remembered
 - 64-bit Windows 10 and 11 (Windows 7/8.1 should work as well, but are not tested)
 
+![UnknownDevicesNG main window](docs/screenshots/main_en.png)
+
+*Main window: an HD Audio codec (Realtek ALC897) that only runs on the Microsoft standard driver,
+with the decoded IDs in the detail pane. The same window with the German user interface:
+[main_de.png](docs/screenshots/main_de.png).*
+
 ## Features
 
 ### Device list
